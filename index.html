@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Totame — AI Automation, Multi-Agent Workflows &amp; Open-Source Tools</title>
+  <meta name="description" content="Totame builds practical AI automation systems, stateless multi-agent workflows, and open-source developer tools. Real experiments, failure modes, and engineering notes." />
+  <link rel="canonical" href="https://totame.com/" />
+  <!-- Mastodon rel="me" verification (invisible to visitors) -->
+  <link rel="me" href="https://mastodon.social/@luna002" />
+  <meta property="og:title" content="Totame — AI Automation &amp; Multi-Agent Engineering" />
+  <meta property="og:description" content="Practical AI automation, multi-agent workflows, and open-source dev tools. What works, what breaks, and what it costs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://totame.com/" />
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-hover: #1a1d24;
+      --border: #252932;
+      --text: #eceef2;
+      --muted: #9aa2b1;
+      --accent: #6ee7b7;
+      --accent-dim: rgba(110, 231, 183, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 12px rgba(110, 231, 183, 0.55); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    main { flex: 1; padding: 64px 0 72px; }
+    .badge { display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(110, 231, 183, 0.25); padding: 4px 12px; border-radius: 999px; margin-bottom: 22px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 620px; margin-bottom: 36px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 10px; font-size: 0.95rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface); transition: background 0.15s ease, border-color 0.15s ease; }
+    .btn:hover { background: var(--surface-hover); border-color: #363c49; }
+    .btn-primary { background: var(--accent); color: #0a1410; border-color: var(--accent); }
+    .btn-primary:hover { background: #86efac; border-color: #86efac; }
+    h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 52px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; transition: border-color 0.15s ease, background 0.15s ease; display: flex; flex-direction: column; gap: 8px; }
+    a.card:hover { background: var(--surface-hover); border-color: #3a4150; }
+    .card-title { font-weight: 650; font-size: 1rem; display: flex; align-items: center; justify-content: space-between; }
+    .card-handle { font-size: 0.82rem; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card-desc { font-size: 0.9rem; color: var(--muted); }
+    .principles { border-top: 1px solid var(--border); padding-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .principles h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .principles p { font-size: 0.88rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 24px 0; font-size: 0.84rem; color: var(--muted); }
+    .foot { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+    .foot-links { display: flex; gap: 16px; }
+    .foot-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="/" class="brand"><span class="brand-dot" aria-hidden="true"></span><span>Totame</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://dev.to/chenyuan20509" target="_blank" rel="noopener">Articles</a>
+        <a href="https://bsky.app/profile/totame.com" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://mastodon.social/@luna002" rel="noopener me">Mastodon</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="badge">AI Automation Lab</span>
+    <h1>Practical AI agents &amp; open-source workflows.</h1>
+    <p class="lead">
+      Totame is an independent engineering brand focused on multi-agent automation, stateless API pipelines, and self-hosted developer tools — documented with real numbers, failure modes, and zero hype.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://dev.to/chenyuan20509" target="_blank" rel="noopener">Read Technical Notes on DEV.to</a>
+      <a class="btn" href="https://bsky.app/profile/totame.com" target="_blank" rel="noopener">Follow on Bluesky</a>
+      <a class="btn" href="https://mastodon.social/@luna002" target="_blank" rel="noopener me">Follow on Mastodon</a>
+    </div>
+
+    <h2>Official Channels</h2>
+    <div class="grid">
+      <a class="card" href="https://dev.to/chenyuan20509" target="_blank" rel="noopener">
+        <div class="card-title">DEV.to Articles <span aria-hidden="true">&rarr;</span></div>
+        <div class="card-handle">dev.to/chenyuan20509</div>
+        <p class="card-desc">Deep-dive writeups on agent reliability, API cost trade-offs, and automation architecture.</p>
+      </a>
+      <a class="card" href="https://bsky.app/profile/totame.com" target="_blank" rel="noopener">
+        <div class="card-title">Bluesky <span aria-hidden="true">&rarr;</span></div>
+        <div class="card-handle">@totame.com</div>
+        <p class="card-desc">Short engineering notes, live tool benchmarks, and build-in-public updates.</p>
+      </a>
+      <a class="card" href="https://mastodon.social/@luna002" target="_blank" rel="noopener me">
+        <div class="card-title">Mastodon <span aria-hidden="true">&rarr;</span></div>
+        <div class="card-handle">@luna002@mastodon.social</div>
+        <p class="card-desc">Open-source discussions, accessible media notes, and Fediverse indie-dev threads.</p>
+      </a>
+    </div>
+
+    <h2>Engineering Principles</h2>
+    <div class="principles">
+      <div>
+        <h3>Stateless over fragile state</h3>
+        <p>Read live API state before acting instead of trusting drifting local ledgers or blind retry loops.</p>
+      </div>
+      <div>
+        <h3>Evidence before opinion</h3>
+        <p>Every tool breakdown separates hands-on runs from official docs — no synthetic fluff.</p>
+      </div>
+      <div>
+        <h3>Built to stay modular</h3>
+        <p>Clean separation between orchestration, domain rules, and deterministic API plumbing.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>&copy; 2026 Totame</span>
+      <div class="foot-links">
+        <a href="https://dev.to/chenyuan20509" target="_blank" rel="noopener">DEV.to</a>
+        <a href="https://bsky.app/profile/totame.com" target="_blank" rel="noopener">Bluesky</a>
+        <a href="https://mastodon.social/@luna002" target="_blank" rel="noopener me">Mastodon</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
